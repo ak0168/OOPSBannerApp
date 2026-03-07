@@ -1,28 +1,10 @@
+import java.util.HashMap;
 public class OOPSBannerApp
 {
-    static class CharacterPatternMap
+    public static HashMap<Character, String[]> createCharacterMap()
     {
-        Character character;
-        String[] pattern;
-        
-        public CharacterPatternMap(Character ch,String[] patt)
-        {
-            character = ch;
-            pattern = patt;
-        }
-        public Character getCharacter()
-        {
-            return character;
-        }
-        public String[] getPattern()
-        {
-            return pattern;
-        }
-    }
-    public static CharacterPatternMap[] createCharacterPatternMaps()
-    {
-        CharacterPatternMap[] charMaps = new CharacterPatternMap[3];
-        charMaps[0] = new CharacterPatternMap('O', new String[]
+        HashMap<Character, String[]> charMap = new HashMap<>();
+        charMap.put('O', new String[]
         {
             "   ***   ",
             " **   ** ",
@@ -32,7 +14,7 @@ public class OOPSBannerApp
             " **   ** ",
             "   ***   "
         });
-        charMaps[1] = new CharacterPatternMap('P', new String[]
+        charMap.put('P', new String[]
         {
             "*****   ",
             "**   ** ",
@@ -42,7 +24,7 @@ public class OOPSBannerApp
             "**      ",
             "**      "
         });
-        charMaps[2] = new CharacterPatternMap('S', new String[]
+        charMap.put('S', new String[]
         {
             "  ***** ",
             "***   **",
@@ -52,36 +34,25 @@ public class OOPSBannerApp
             "**   ** ",
             " ****   "
         });
-        return charMaps;
+        return charMap;
     }
-    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] charMaps)
+    public static void displayBanner(String message, HashMap<Character, String[]> charMap)
     {
-        for(CharacterPatternMap map : charMaps)
+        for(int line = 0; line < 7; line++)
         {
-            if(map.getCharacter() == ch)
+            StringBuilder sb  = new StringBuilder();
+            for(char ch : message.toCharArray())
             {
-                return map.getPattern();
+                String[] pattern = charMap.get(ch);
+                sb.append(pattern[line]).append("  ");
             }
-        }
-        return charMaps[charMaps.length-1].getPattern();
-    }
-    public static void printMessage(String message, CharacterPatternMap[] charMaps)
-    {
-        for(int i = 0; i < 7; i++)
-        {
-            for(int j = 0; j < message.length(); j++)
-            {
-                char ch = message.charAt(j);
-                String[] pattern = getCharacterPattern(ch, charMaps);
-                System.out.print(pattern[i] + " ");
-            }
-            System.out.println();
+            System.out.println(sb.toString());
         }
     }
     public static void main (String[] args)
     {
-        CharacterPatternMap[] charMaps = createCharacterPatternMaps();
+        HashMap<Character, String[]> charMap = createCharacterMap();
         String message = "OOPS";
-        printMessage(message, charMaps);
+        displayBanner(message, charMap);
     }
 }
